@@ -1,0 +1,14 @@
+# Ignore virtual environment
+venv/
+speech_to_text_module/venv/
+.venv
+
+# Ignore Python cache and temp files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Ignore IDE/project settings
+.vscode/
+.idea/

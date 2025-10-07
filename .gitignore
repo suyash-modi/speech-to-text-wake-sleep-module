@@ -8,6 +8,7 @@ __pycache__/
 *.pyc
 *.pyo
 *.pyd
+speech_to_text_module/stt_module/__pycache__
 
 # Ignore IDE/project settings
 .vscode/

@@ -11,14 +11,14 @@ print("Say 'Hi' to start transcription and 'Bye' to stop.")
 print("-----------------------------------------")
 
 while True:
-    # Wait for wake word
+
     while not toggler.is_listening:
         audio_bytes = recognizer.capture_audio(short=True)
         text = recognizer.quick_recognize(audio_bytes)
-        # Debug: Show what we heard
+        # Debug
         if text.strip():
             print(f"🔍 Heard: '{text}'")
-        # Only show feedback when wake word is detected
+            
         if text.strip() and "hi" in text.lower():
             print(f"✅ Wake word 'hi' found in: '{text}'")
         toggler.update_state(text)
@@ -32,7 +32,6 @@ while True:
     quick_text = recognizer.quick_recognize(long_audio_bytes)
     
     if quick_text.strip():
-        # Only run expensive Whisper if there's actual speech content
         try:
             transcription = whisper_engine.transcribe_audio(long_audio_bytes)
             if transcription.strip():
